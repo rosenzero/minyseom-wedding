@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07136a">
+<title>Love One Another · 2027.6.19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ambient light layers (fixed) -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__rays"></div>
+    <div class="bg__vignette"></div>
+    <div class="bg__dim"></div>
+  </div>
+  <!-- crystals, dove, feathers, motes -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- ───────────── OPENING ───────────── -->
+    <section class="hero" id="hero">
+      <p class="hero__date">2027.6.19</p>
+      <div class="hero__lockup">
+        <p class="eyebrow">THE WEDDING OF</p>
+        <h1 class="names"><span>신랑 이름</span><em>&amp;</em><span>신부 이름</span></h1>
+        <p class="when">2027. 06. 19 SAT &nbsp;·&nbsp; PM 12:30</p>
+        <p class="where">예식장 이름 &nbsp;○층 ○○홀</p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span>scroll</span><i></i></div>
+    </section>
+
+    <!-- ───────────── MIDDLE (concept placeholder) ───────────── -->
+    <section class="invite" id="invite">
+      <div class="ghost" data-depth="0.18" aria-hidden="true">with love</div>
+      <p class="eyebrow r">INVITATION</p>
+      <h2 class="invite__title r" style="--d:.08s">초대합니다</h2>
+      <div class="invite__body">
+        <p class="r" style="--d:.16s">서로 다른 길을 걸어온 두 사람이</p>
+        <p class="r" style="--d:.24s">이제 같은 곳을 바라보며</p>
+        <p class="r" style="--d:.32s">한 걸음을 함께 내딛으려 합니다.</p>
+        <p class="r gap" style="--d:.42s">귀한 걸음으로 그 시작을</p>
+        <p class="r" style="--d:.50s">축복해 주시면 감사하겠습니다.</p>
+      </div>
+      <div class="invite__family r" style="--d:.62s">
+        <p><span>아버지 · 어머니</span>의 아들 <b>신랑</b></p>
+        <p><span>아버지 · 어머니</span>의 딸 <b>신부</b></p>
+      </div>
+    </section>
+
+    <section class="later" id="later">
+      <p class="eyebrow r">TO BE CONTINUED</p>
+      <ul class="later__list r" style="--d:.1s">
+        <li>갤러리</li><li>예식 안내</li><li>오시는 길</li><li>마음 전하실 곳</li>
+      </ul>
+      <p class="later__note r" style="--d:.2s">중간 섹션은 다음 단계에서 이어서 만들어요</p>
+    </section>
+
+    <!-- ───────────── ENDING ───────────── -->
+    <section class="finale" id="finale">
+      <div class="hanky" id="hanky">
+        <canvas id="hankyCanvas" aria-label="Love One Another, 2027.6.19 손수건"></canvas>
+      </div>
+      <div class="finale__end">
+        <p class="end__line">서로 사랑하라는 한마디를 품고<br>두 사람이 같은 길을 걷습니다</p>
+        <p class="end__sig">신랑 이름 <em>&amp;</em> 신부 이름</p>
+        <button class="replay" id="replay" type="button">다시 보기</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/data/hanky.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/linen.js"></script>
+  <script src="js/crystal.js"></script>
+  <script src="js/rope.js"></script>
+  <script src="assets/dove/clips.js"></script>
+  <script src="js/dove.js"></script>
+  <script src="js/hanky.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

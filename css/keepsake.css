@@ -1,0 +1,143 @@
+﻿*{box-sizing:border-box}
+html{background:#161e55;scroll-behavior:smooth;scrollbar-width:none}
+/* No scrollbar anywhere: the page still scrolls, only the bar is hidden. */
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+body,h1,h2,p{margin:0;font-weight:400}
+/* Two typefaces only: MaruBuri for Korean, Cormorant Garamond for Latin.
+   The handkerchief's embroidered calligraphy is the one script. */
+@font-face{font-family:MaruBuri;font-weight:300;font-display:swap;
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format("woff2")}
+@font-face{font-family:MaruBuri;font-weight:400;font-display:swap;
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format("woff2")}
+body{font-family:MaruBuri,"Nanum Myeongjo","AppleMyungjo","Batang",serif;text-align:center;color:#f7f3e9;
+  word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.cover,.stage{height:100vh;height:100svh;position:relative;overflow:hidden}
+.intro{height:360vh;height:360svh}
+.cover{position:sticky;top:0;--w:min(100vw,66vh);--w:min(100vw,65svh);isolation:isolate}
+.cloth,#stones,.art{position:absolute;inset:0;margin:auto}
+.cloth,.folded{background:linear-gradient(118deg,#02082942,transparent 42%,#01062340),url(../assets/img/fabric-vintage.webp) center/cover}
+.cloth{inset:-10%}
+/* Linen catching the one light (positions come from js/light.js). */
+.cloth:after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
+  background:radial-gradient(46% 32% at var(--sx,50%) var(--sy,36%),#b9c7ec2e,transparent 72%),
+    linear-gradient(104deg,transparent 34%,#cad5f012 50%,transparent 66%) var(--gx,50%) 0/260% 100% no-repeat}
+/* Satin: away from the light band the thread falls slightly into shade
+   (--dim rises once the stitching is finished); in the band it is full white. */
+.script,.bird{
+  -webkit-mask:linear-gradient(112deg,rgb(0 0 0/calc(1 - var(--dim,0))) 41%,#000 50%,rgb(0 0 0/calc(1 - var(--dim,0))) 59%) var(--gx,50%) 0/320% 100% no-repeat;
+  mask:linear-gradient(112deg,rgb(0 0 0/calc(1 - var(--dim,0))) 41%,#000 50%,rgb(0 0 0/calc(1 - var(--dim,0))) 59%) var(--gx,50%) 0/320% 100% no-repeat}
+/* Satin sheen on the finished embroidery, masked by the same artwork. */
+.gleam{opacity:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(112deg,transparent 44%,#fff 50%,transparent 56%) var(--gx,50%) 0/320% 100% no-repeat;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.script-gleam{width:88%;right:6%;top:42.5%;aspect-ratio:994/684;
+  -webkit-mask-image:var(--mask-calli,url(../assets/img/calli.webp));mask-image:var(--mask-calli,url(../assets/img/calli.webp))}
+.bird-gleam{width:29%;left:9%;bottom:61%;aspect-ratio:300/292;
+  -webkit-mask-image:var(--mask-linedove,url(../assets/img/linedove.webp));mask-image:var(--mask-linedove,url(../assets/img/linedove.webp))}
+
+#stones{width:100%;height:100%}
+.art{width:var(--w);pointer-events:none}
+.date,h1,.next{opacity:0}
+.art>*{position:absolute;display:block;height:auto}
+.date{width:21%;top:7%;left:8%}
+.bird{width:29%;left:9%;bottom:61%;filter:brightness(1.32)}
+.script{width:88%;right:6%;top:42.5%;filter:brightness(1.12)}
+h1,.next{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+h1{bottom:12%;font-size:clamp(16px,2.35svh,23px);letter-spacing:.14em}
+i{font:italic 1.45em "Cormorant Garamond",serif;margin:0 .32em;color:#d2d8ec}
+.next{bottom:2%;height:8%;width:48px}
+.next:after{content:"";display:block;height:75%;width:1px;background:linear-gradient(transparent,#f3ede5cc);margin:auto}
+.next:before{content:"";position:absolute;top:75%;left:50%;width:7px;height:7px;border:solid #f3ede5cc;border-width:0 1px 1px 0;transform:translate(-50%,-100%) rotate(45deg)}
+/* Letterpress. The letter is a sheet of cotton paper (tools/paper.py makes the textures)
+   whose torn, deckled top edge lies on the cloth; type and ornaments are pressed into it:
+   the wall above each stroke turns from the light, the wall below catches it. */
+#invite,.stage{background:url(../assets/img/cotton.webp) 0 0/256px,radial-gradient(ellipse at 45% 25%,#fffdf8,#eee9df);
+  background-blend-mode:hard-light,normal;color:#121e55}
+#invite{min-height:100svh;padding:calc(14svh + 18px) 14px 14svh;display:grid;place-items:center;font-size:clamp(14px,3.65vw,17px);line-height:2.15;letter-spacing:.025em;font-weight:300;
+  position:relative;margin-top:-18px;
+  -webkit-mask:var(--mask-deckle,url(../assets/img/deckle.png)) 0 0/512px 18px repeat-x,linear-gradient(#000 0 0) 0 18px/100% 100% no-repeat;
+  mask:var(--mask-deckle,url(../assets/img/deckle.png)) 0 0/512px 18px repeat-x,linear-gradient(#000 0 0) 0 18px/100% 100% no-repeat}
+.intro{position:relative}
+.intro:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:#00020f;opacity:.6;pointer-events:none;
+  -webkit-mask:var(--mask-deckle_shadow,url(../assets/img/deckle_shadow.png)) 0 0/512px 22px repeat-x;mask:var(--mask-deckle_shadow,url(../assets/img/deckle_shadow.png)) 0 0/512px 22px repeat-x}
+#invite,.sign,.again{text-shadow:0 .6px .3px #fff,0 -.5px .4px rgb(72 54 26/.24)}
+.rule{box-shadow:0 .6px .3px #fff,0 -.5px .4px rgb(72 54 26/.24)}
+/* Blind (ink-free) impression of the dove at the head of the letter. */
+.emboss{width:74px;margin:0 auto 26px;filter:drop-shadow(0 .7px .3px #fff) drop-shadow(0 -.6px .4px rgb(72 54 26/.34))}
+.emboss i{display:block;aspect-ratio:316/308;background:#efe9dd;
+  -webkit-mask:var(--mask-dove_emboss,url(../assets/img/dove_emboss.png)) center/contain no-repeat;mask:var(--mask-dove_emboss,url(../assets/img/dove_emboss.png)) center/contain no-repeat}
+#invite h2,#invite time{font-weight:400}
+.label{font:500 12px "Cormorant Garamond",serif;letter-spacing:.32em;text-indent:.32em}
+h2{margin:12px 0 42px;font-size:1.62em;letter-spacing:.14em}
+.letter p+p{margin-top:18px}
+.family{margin-top:40px}
+.family span{display:inline-block;width:4.7em;color:#676877;font-size:.83em}
+.rule{height:1px;width:32px;margin:40px auto;background:#9da0a9}
+.place{font-size:.9em}
+.ending{height:166vh;height:166svh}
+.stage{position:sticky;top:0;display:grid;place-items:center}
+/* Same sheet as the letter: start from the tone the letter ends on, so there is no seam. */
+.stage{background-image:url(../assets/img/cotton.webp),linear-gradient(#efeae1,#efeae100 28%),radial-gradient(ellipse at 45% 25%,#fffdf8,#eee9df);
+  background-size:256px,auto,auto;background-blend-mode:hard-light,normal,normal}
+.square{display:block;width:min(79vw,55svh);position:absolute;top:43%;transform:translateY(-50%);box-shadow:0 2px 3px #10143230,0 15px 35px -10px #13153c42}
+.sign,.again{position:absolute;font-size:clamp(14px,1.9svh,19px);letter-spacing:.07em;line-height:2;font-weight:300}
+.sign{top:76%}
+.again{bottom:3%;font-size:12px;padding:10px;text-decoration:underline;text-underline-offset:6px}
+@media(max-height:540px){.sign{top:72%;font-size:13px}.again{bottom:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ending,.intro{height:auto}.unwrapping,.gleam{display:none!important}}
+
+/* The folded cloth and four hinged paper panels share one square footprint. */
+.unwrapping{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  background:linear-gradient(165deg,#ffefdb15,transparent 60%,#29130470),url(../assets/img/walnut.jpg) center/cover #59331e}
+.parcel{width:min(73vw,51svh);aspect-ratio:1;position:relative;perspective:calc(min(73vw,51svh)*3.6);
+  transform:rotate(-9deg);background:#f2e8d9;box-shadow:1px 3px 4px #36190059,1vmin 2vmin 4vmin #32160150}
+.cover.waiting .parcel{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .arriving .unwrapping{perspective:min(180vw,126svh);perspective-origin:50% 50%}
+  .arriving .parcel{animation:set-down 1.35s both}
+  /* The cast shadow stays on the table while the parcel descends. */
+  .arriving .unwrapping:before{content:"";position:absolute;width:min(73vw,51svh);aspect-ratio:1;
+    background:#361805;animation:table-shadow 1.35s both}
+  .arriving .lid:before{animation:paper-light 1.4s both}
+}
+@keyframes set-down{
+  0%,12%{opacity:0;transform:translateZ(min(84vw,59svh)) rotateX(16deg) rotateY(-14deg) rotate(-16deg);box-shadow:none}
+  24%{opacity:1;transform:translateZ(min(78vw,54svh)) rotateX(14deg) rotateY(-12deg) rotate(-15deg);
+    box-shadow:none;animation-timing-function:cubic-bezier(.36,.05,.69,.42)}
+  60%{transform:translateZ(2.6vmin) rotateX(2.5deg) rotateY(-2deg) rotate(-9.7deg);
+    box-shadow:1px 2px 3px #3619002e,1vmin 2vmin 4vmin #32160125}
+  66%{transform:translateZ(0) rotateX(0deg) rotateY(0deg) rotate(-8.8deg)}
+  74%{transform:translateZ(.65vmin) rotateX(-.6deg) rotateY(.35deg) rotate(-8.9deg)}
+  89%,100%{transform:translateZ(0) rotateX(0deg) rotateY(0deg) rotate(-9deg)}
+}
+@keyframes table-shadow{
+  0%,12%{opacity:0;transform:translate(10vmin,17vmin) rotate(-16deg);filter:blur(11vmin)}
+  30%{opacity:.22;transform:translate(8vmin,14vmin) rotate(-14deg);filter:blur(9vmin)}
+  60%{opacity:.38;transform:translate(1vmin,2vmin) rotate(-9.7deg);filter:blur(2vmin)}
+  67%,100%{opacity:0;transform:translate(0,0) rotate(-9deg);filter:blur(.5vmin)}
+}
+@keyframes paper-light{0%,55%{opacity:.52}65%{opacity:.12}100%{opacity:.52}}
+.folded{position:absolute;inset:1.6%;box-shadow:0 1px 4px #291b1688,inset 0 0 2px #00103b}
+.paper{position:absolute;inset:0;background:url(../assets/img/cotton.webp) center/240px,linear-gradient(120deg,#fffef8,#f7f1e6 65%,#eee4d2);background-blend-mode:hard-light,normal;
+  box-shadow:inset 0 0 2px #ac9577,0 1px 3px #38251044}
+.paper:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.46' d='M0 0h170v170H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.52}
+.left{right:71%;transform-origin:left;clip-path:polygon(0 0,100% 10%,100% 90%,0 100%)}
+.right{left:71%;transform-origin:right;clip-path:polygon(0 10%,100% 0,100% 100%,0 90%)}
+.bottom{top:46%;transform-origin:bottom;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.bottom:after{content:"";position:absolute;left:32%;top:16%;width:36%;height:9%;border-bottom:1px solid #bfae93;border-radius:50%}
+.lid{bottom:7%;transform-origin:top;border-radius:0 0 5% 5%}
+.lid:after{content:"";position:absolute;top:99.8%;left:34%;width:32%;height:7%;border-radius:0 0 26% 26%;background:linear-gradient(100deg,#f5eee1,#f0e6d6);box-shadow:0 1px 1px #7f633f55}
+.inscription{position:absolute;inset:6% 5% 4%;border:1px solid #947b5f69;outline:1px solid #fffdf5;outline-offset:1px;box-shadow:inset 0 1px 2px #80634238,0 1px 1px #fff;text-shadow:0 1px 1px #fff,0 -1px 1px #594d4145;color:#0c2550;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:min(3vw,2svh)}
+.emblem{width:12%;height:auto;filter:brightness(.24) contrast(1.35) drop-shadow(0 0 .25px #14244b)}
+@font-face{font-family:ParcelScript;src:url(../assets/vendor/pinyon.woff2) format("woff2")}
+.dedication{font:min(13.5vw,9.4svh)/1.1 ParcelScript,cursive}
+.from{font:italic 400 min(3.6vw,2.5svh)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em}
+.signature{font:min(5.8vw,4svh)/1.1 ParcelScript,cursive;white-space:nowrap}
+.next[hidden],.unwrapping[hidden]{display:none}
+@media(max-height:500px){h1{font-size:14px;bottom:10%}.next{bottom:1%}.sign{font-size:12px;line-height:1.5}.again{padding:5px}}
+
+.unwrapping canvas{position:absolute;inset:0;width:100%;height:100%}
+.spatial .parcel,.spatial.arriving .unwrapping:before{display:none}
+.spatial.arriving .unwrapping{perspective:none}
+

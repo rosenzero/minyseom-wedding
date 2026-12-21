@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비둘기 비행 미리보기</title>
+<base href="../">
+<style>
+ body{margin:0;background:radial-gradient(ellipse at top,#243f94,#07136a 60%,#040d42);color:white;text-align:center;min-height:100vh;display:grid;place-content:center}
+ canvas{width:min(390px,100vw)}
+ button{background:transparent;color:inherit;border:1px solid #ffffff66;border-radius:2em;padding:.7em 1.2em;cursor:pointer}
+</style>
+<canvas width="780" height="700" aria-label="흰 비둘기 비행"></canvas>
+<div><button id="pause">일시정지</button> <button id="zoom">확대</button></div>
+<script src="js/util.js"></script>
+<script src="js/dove.js"></script>
+<script>
+ const ctx = document.querySelector('canvas').getContext('2d');
+ const bird = new DoveKit.Dove();
+ Object.assign(bird, {visible:true, alpha:1, x:195, y:175, size:98});
+ ctx.scale(2,2);
+ let playing=true, last=0;
+ document.querySelector('#pause').onclick=e=>{
+   playing=!playing;
+   e.target.textContent=playing?'일시정지':'재생';
+ };
+ document.querySelector('#zoom').onclick=e=>{
+   bird.size=bird.size===98?235:98;
+   e.target.textContent=bird.size===98?'확대':'원래 크기';
+ };
+ function tick(now){
+   if(playing) bird.t+=Math.min(100,now-last)/1000;
+   last=now;
+   ctx.clearRect(0,0,390,350);
+   bird.draw(ctx,2);
+   requestAnimationFrame(tick);
+ }
+ window.addEventListener('load',()=>requestAnimationFrame(tick));
+</script>
+</html>

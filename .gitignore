@@ -1,0 +1,14 @@
+# Local only
+.tmp-dove/
+*.log
+
+# Sources and references: large, or not ours to publish
+assets/src/*.png
+assets/ref/
+assets/dove/raw/
+assets/dove/_check_*
+
+# Unused or superseded images (the tools read the PNG source locally)
+assets/img/oak.*
+assets/img/handkerchief-expanded.png
+__pycache__/
