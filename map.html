@@ -20,6 +20,8 @@ body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-content:cent
   font:300 15px/1.9 MaruBuri,"Nanum Myeongjo",serif;color:#121e55;word-break:keep-all;
   background:url(assets/img/cotton.webp) 0 0/256px,radial-gradient(ellipse at 45% 25%,#fffdf8,#eee9df);
   background-blend-mode:hard-light,normal;text-shadow:0 .6px .3px #fff}
+/* The letter's line dove, inked the same way (.emblem in keepsake.css). */
+.dove{display:block;width:58px;height:auto;margin:0 auto 14px;filter:brightness(.24) contrast(1.35) drop-shadow(0 0 .25px #14244b)}
 .label{margin:0;font:500 12px "Cormorant Garamond",Georgia,serif;letter-spacing:.32em;text-indent:.32em}
 h1{margin:10px 0 6px;font-size:23px;font-weight:400;letter-spacing:.1em}
 p{margin:0}
@@ -32,12 +34,13 @@ nav a:active{background:#121e550d}
 </style>
 </head>
 <body>
+<img class="dove" src="assets/img/linedove.webp" alt="">
 <p class="label">LOCATION</p>
 <h1>서울가든호텔</h1>
 <p class="when">2027년 6월 19일 토요일 낮 12시</p>
 <nav>
-  <a href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EA%B0%80%EB%93%A0%ED%98%B8%ED%85%94">카카오맵으로 보기</a>
-  <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B0%80%EB%93%A0%ED%98%B8%ED%85%94">네이버 지도로 보기</a>
+  <a href="https://map.kakao.com/place/27200671">카카오맵으로 보기</a>
+  <a href="https://naver.me/xQe2Sk0q">네이버 지도로 보기</a>
 </nav>
 <p><a class="back" href="./">청첩장 보기</a></p>
 </body>
