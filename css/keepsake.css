@@ -1,5 +1,5 @@
 ﻿*{box-sizing:border-box}
-html{background:#161e55;scroll-behavior:smooth;scrollbar-width:none}
+html{background:#59331e;scroll-behavior:smooth;scrollbar-width:none}
 /* No scrollbar anywhere: the page still scrolls, only the bar is hidden. */
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 body,h1,h2,p{margin:0;font-weight:400}
@@ -13,15 +13,19 @@ body{font-family:MaruBuri,"Nanum Myeongjo","AppleMyungjo","Batang",serif;text-al
   word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .cover,.stage{height:100vh;height:100svh;position:relative;overflow:hidden}
-.intro{height:360vh;height:360svh}
+/* The last stretch of the intro only holds the finished cover (HOLD in keepsake.js)
+   before the letter rises: 360svh of story + 70svh of rest. */
+.intro{height:430vh;height:430svh}
 .cover{position:sticky;top:0;--w:min(100vw,66vh);--w:min(100vw,65svh);isolation:isolate}
 .cloth,#stones,.art{position:absolute;inset:0;margin:auto}
-.cloth,.folded{background:linear-gradient(118deg,#02082942,transparent 42%,#01062340),url(../assets/img/fabric-vintage.webp) center/cover}
-.cloth{inset:-10%}
+.cover{background:#59331e url(../assets/img/walnut.jpg) center/cover}
+.cloth,.folded{background:linear-gradient(118deg,#030b317d,#04103278 48%,#020a298c),url(../assets/img/ultramarine.jpg) center/420px 420px repeat #061164}
+.cloth{inset:0;visibility:hidden}
+.cover.show-cloth .cloth{visibility:visible}
+.cover:not(.opening) .folded{visibility:hidden}
 /* Linen catching the one light (positions come from js/light.js). */
 .cloth:after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
-  background:radial-gradient(46% 32% at var(--sx,50%) var(--sy,36%),#b9c7ec2e,transparent 72%),
-    linear-gradient(104deg,transparent 34%,#cad5f012 50%,transparent 66%) var(--gx,50%) 0/260% 100% no-repeat}
+  background:radial-gradient(64% 55% at var(--sx,50%) var(--sy,36%),#9daedb10,transparent 82%)}
 /* Satin: away from the light band the thread falls slightly into shade
    (--dim rises once the stitching is finished); in the band it is full white. */
 .script,.bird{
@@ -81,18 +85,23 @@ h2{margin:12px 0 42px;font-size:1.62em;letter-spacing:.14em}
 .stage{background-image:url(../assets/img/cotton.webp),linear-gradient(#efeae1,#efeae100 28%),radial-gradient(ellipse at 45% 25%,#fffdf8,#eee9df);
   background-size:256px,auto,auto;background-blend-mode:hard-light,normal,normal}
 .square{display:block;width:min(79vw,55svh);position:absolute;top:43%;transform:translateY(-50%);box-shadow:0 2px 3px #10143230,0 15px 35px -10px #13153c42}
-.sign,.again{position:absolute;font-size:clamp(14px,1.9svh,19px);letter-spacing:.07em;line-height:2;font-weight:300}
-.sign{top:76%}
+.again{position:absolute;letter-spacing:.07em;line-height:2;font-weight:300}
+/* John 13:34-35, set just under the square in Cormorant like the other Latin text. */
+.sign{position:absolute;top:calc(43% + min(79vw,55svh)/2 + 26px);width:min(84vw,24em);margin:0;
+  font:italic 400 clamp(15px,2svh,18px)/1.6 "Cormorant Garamond",Georgia,serif;letter-spacing:.005em;text-wrap:balance}
+.sign sup{font:normal 500 .62em/0 "Cormorant Garamond",Georgia,serif;color:#8b8fa6;margin-right:.22em;vertical-align:.5em}
+.sign cite{display:block;margin-top:.85em;font:normal 500 11px/1.6 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:#56597a}
 .again{bottom:3%;font-size:12px;padding:10px;text-decoration:underline;text-underline-offset:6px}
-@media(max-height:540px){.sign{top:72%;font-size:13px}.again{bottom:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ending,.intro{height:auto}.unwrapping,.gleam{display:none!important}}
+@media(max-height:540px){.sign{font-size:13px;line-height:1.45;width:min(90vw,38em)}.again{bottom:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ending,.intro{height:auto}.unwrapping,.gleam{display:none!important}.cloth{visibility:visible}}
 
 /* The folded cloth and four hinged paper panels share one square footprint. */
 .unwrapping{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
   background:linear-gradient(165deg,#ffefdb15,transparent 60%,#29130470),url(../assets/img/walnut.jpg) center/cover #59331e}
 .parcel{width:min(73vw,51svh);aspect-ratio:1;position:relative;perspective:calc(min(73vw,51svh)*3.6);
   transform:rotate(-9deg);background:#f2e8d9;box-shadow:1px 3px 4px #36190059,1vmin 2vmin 4vmin #32160150}
-.cover.waiting .parcel{visibility:hidden}
+.cover.waiting .parcel{display:none}
 @media(prefers-reduced-motion:no-preference){
   .arriving .unwrapping{perspective:min(180vw,126svh);perspective-origin:50% 50%}
   .arriving .parcel{animation:set-down 1.35s both}

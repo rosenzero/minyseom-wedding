@@ -22,7 +22,7 @@ window.makeParcel = async function (host) {
     script.onload=resolve; script.onerror=reject;
     script.src='assets/data/parcel.js'; document.head.append(script);
   });
-  const urls=local ? window.parcelMaps : ['walnut.jpg','fabric-vintage.webp','linedove.webp','cotton.webp'].map(f=>'assets/img/'+f);
+  const urls=local ? window.parcelMaps : ['walnut.jpg','ultramarine.jpg','linedove.webp','cotton.webp'].map(f=>'assets/img/'+f);
   const [wood,linen,dove,cotton]=await Promise.all([...urls.map(U.loadImage),latinType()]);
   const renderer=new T.WebGLRenderer({antialias:true,alpha:false});
   renderer.shadowMap.enabled=true;
@@ -97,9 +97,12 @@ window.makeParcel = async function (host) {
     return mesh(parent,geo,material,x,y,z);
   };
   panel(pack,1,1,0,edge,0,0,.009);
-  const textile=texture(linen);textile.repeat.set(.94,.94);textile.offset.set(.03,.03);
-  panel(pack,.962,.96,.01,matte(0x141c50),0,0,.045,.018);
-  mesh(pack,new T.PlaneGeometry(.947,.947),matte(0xffffff,textile),0,0,.057);
+  const textile=texture(linen);
+  textile.wrapS=textile.wrapT=T.RepeatWrapping;
+  const fabric=group(pack);
+  panel(fabric,.962,.96,.01,matte(0x061164),0,0,.045,.018);
+  const weave=new T.MeshLambertMaterial({map:textile,color:0xbbe3d4});
+  mesh(fabric,new T.PlaneGeometry(.947,.947),weave,0,0,.057);
   const side=(x,y,w,h,height)=>mesh(pack,new T.BoxGeometry(w,h,height),edge,x,y,height/2);
   side(0,.496,.995,.008,.08); side(0,-.496,.995,.008,.071);
   side(-.496,0,.008,.988,.064);side(.496,0,.008,.988,.064);
@@ -133,16 +136,11 @@ window.makeParcel = async function (host) {
       void main(){
         float d=v.x+.26*v.y-shine;
         float flash=gain*exp(-d*d*66.);
-        vec2 ridge=vec2(.0016,-.0018);
         float a=texture2D(ink,v).a;
-        float shadow=texture2D(ink,v+ridge).a;
-        float rim=texture2D(ink,v-ridge).a;
         vec3 silver=mix(vec3(.09,.11,.16),vec3(.43,.43,.44),.5+.5*sin(13.*v.y+5.*v.x));
         vec3 metal=mix(silver,vec3(.99,.985,.955),flash*.9);
-        float relief=(shadow-rim)*(1.-a);
-        vec3 wall=relief>0.?vec3(.27,.19,.12):vec3(1.);
-        float edge=abs(relief)*(relief>0.?.37:.91);
-        gl_FragColor=vec4(mix(wall,metal,a/max(.001,a+edge)),a+edge);
+        // Keep foil highlights inside the printed strokes.
+        gl_FragColor=vec4(metal,a);
       }`
   });
   const label=mesh(top,new T.PlaneGeometry(.995,.927),foil,0,-.465,.0076);
@@ -153,13 +151,17 @@ window.makeParcel = async function (host) {
   function resize(w,h){
     if(!w||!h||width===w&&height===h)return;
     width=w;height=h;
-    renderer.setPixelRatio(Math.min(2,devicePixelRatio,1700/Math.max(w,h)));
+    renderer.setPixelRatio(Math.min(3,devicePixelRatio,2400/Math.max(w,h),Math.sqrt(2300000/(w*h))));
     renderer.setSize(w,h,false);
     unit=Math.min(.72*w,.50*h);
     dist=Math.max(3.05,h/unit*1.38);
     camera.aspect=w/h;
     const tiles=28/(Math.max(w,h)/unit*1.27);
     grain.repeat.set(tiles,tiles);grain.offset.set(.5-tiles/2,.5-tiles/2);
+    // Match the CSS weave pitch at the full-screen transition.
+    const repeats=.947*1.22*Math.max(w,h)/420;
+    textile.repeat.set(repeats,repeats);
+    textile.offset.set((1-repeats)/2,(1-repeats)/2);
   }
   const rad=T.MathUtils.degToRad;
   const smooth=(t,start,duration)=>{const x=T.MathUtils.clamp((t-start)/duration,0,1);return x*x*(3-2*x)};
@@ -185,6 +187,7 @@ window.makeParcel = async function (host) {
     camera.lookAt(0,shake*.75,.04);
     camera.updateProjectionMatrix();
     pack.visible=seconds>=.28;
+    fabric.visible=lift>0;
     const slide=1-smooth(dt,0,.26);
     pack.rotation.set(rad(-(1-rest)*(8+32*air)+bounce*2),rad((1-rest)*(-6-19*air)),
       rad(9+9*air+2.8*slide+20*back-29*zoom),'ZXY');

@@ -31,7 +31,7 @@ def share_card():
 
 
 def icon(size=180):
-    cloth = Image.open('assets/img/fabric-vintage.webp').convert('RGB')
+    cloth = Image.open('assets/img/ultramarine.jpg').convert('RGB')   # the cover's cloth
     w = cloth.width
     cloth = cloth.crop((w // 2 - 260, w // 2 - 260, w // 2 + 260, w // 2 + 260)).resize((size, size), Image.LANCZOS)
     dove = Image.open('assets/img/linedove.webp').convert('RGBA')

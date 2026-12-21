@@ -199,6 +199,7 @@ def refresh_local_copy(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--preview', action='store_true')
+    ap.add_argument('--use-vintage', action='store_true', help='Also replace the local WebGL cloth with the vintage variant')
     ap.add_argument('--out-dir', default='.')
     args = ap.parse_args()
 
@@ -207,7 +208,9 @@ def main():
     cloth = age(arr[..., :3], 619, alpha=arr[..., 3].astype(np.float32))
     out = Image.fromarray(np.dstack([cloth, arr[..., 3]]), 'RGBA')
     webp(out, IMG + 'fabric-vintage.webp', 88)
-    refresh_local_copy(IMG + 'fabric-vintage.webp')
+    # Keep the active ultramarine texture when regenerating vintage previews.
+    if args.use_vintage:
+        refresh_local_copy(IMG + 'fabric-vintage.webp')
 
     sq = Image.open(IMG + 'handkerchief-expanded.png').convert('RGB')
     square = Image.fromarray(age(np.asarray(sq), 620, hem=True), 'RGB')

@@ -9,6 +9,7 @@
   const intro = $('.intro');
   let points = [], dpr, scrollFrame, artReady = false;
   let zoom = 1, height, distance, introDistance;
+  const HOLD = .7;   // screens of scroll that rest on the finished cover (matches .intro's 70svh)
   const wrap = $('.unwrapping'), parcel = $('.parcel');
   const lid = $('.lid'), inscription = $('.inscription'), bottom = $('.bottom');
   const left = $('.left'), right = $('.right'), date = $('.date');
@@ -119,6 +120,8 @@
   parcel.addEventListener('animationend',e=>{ if(e.animationName==='set-down') settle(); });
 
   function openPackage(t, now) {
+    cover.classList.toggle('opening',t>.9);
+    cover.classList.toggle('show-cloth',t>=3);
     wrap.hidden = t>=cue.beads;
     if(wrap.hidden) return;
     wrap.style.opacity = 1-progress(t,3.04,.31);
@@ -130,7 +133,8 @@
     const spread = progress(t,1.5,.68);
     const zoomIn = progress(t,2.45,.90);
     lid.style.transform = 'rotateX('+177*lift+'deg)';
-    inscription.style.visibility = lift>.5 ? 'hidden' : 'visible';
+    // Inherit the loading state until the package is visible.
+    inscription.style.visibility = lift>.5 ? 'hidden' : 'inherit';
     bottom.style.transform = 'rotateX('+(-176*progress(t,1.26,.79))+'deg)';
     left.style.transform = 'rotateY('+(-178*spread)+'deg)';
     right.style.transform = 'rotateY('+178*progress(t,1.57,.68)+'deg)';
@@ -284,7 +288,9 @@
       el.style.webkitMaskSize = el.style.maskSize = size+'px auto';
       el.style.webkitMaskPosition = el.style.maskPosition = x+'px '+y+'px';
     }
-    introDistance = Math.max(1,(intro.offsetHeight-h)*.92);
+    // The story plays over the same scroll as before; the extra HOLD screens of
+    // .intro (see keepsake.css) leave the finished cover in place a while longer.
+    introDistance = Math.max(1,(intro.offsetHeight-h*(1+HOLD))*.92);
     height = stage.clientHeight;
     distance = Math.max(1,ending.offsetHeight-height);
     zoom = Math.min(stage.clientWidth*.94,height*.79)/square.offsetWidth;
@@ -391,8 +397,9 @@
     window.scrollTo({top:0,behavior:'instant'});
     scroll();
     snap();
-    render();
     placeParcel();
+    if(stage3D && !still.matches) elapsed=0;
+    render();
     cover.focus({preventScroll:true});
   });
   resize();
