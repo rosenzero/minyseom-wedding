@@ -1,8 +1,10 @@
 """Share card and icons.
 
   assets/img/og.jpg      1200x600 link preview (KakaoTalk wants 2:1, 800x400 or more,
-                         main content in the middle): the finished cover, rendered by
+                         main content in the middle): the closed For You parcel, rendered by
                          headless Chrome from dev/og.html at 2x and scaled down
+  assets/img/kakao.jpg   900x1200 KakaoTalk share card image (js/share.js; 3:4 is the
+                         tallest ratio KakaoTalk shows uncropped), from dev/kakao.html
   assets/img/icon.png    180x180 home-screen icon: the line dove on the cloth
   assets/img/favicon-16.png, favicon-32.png
                          tab icons: the same dove, its lines thickened before scaling
@@ -11,7 +13,8 @@
 Needs the local server (python -m http.server 5173 --bind 127.0.0.1) and Chrome.
 Run from the project root with the scratchpad venv (pillow, numpy):
     python tools/og.py
-After changing og.jpg, bump ?v= on og:image in index.html: KakaoTalk caches previews.
+After changing og.jpg or kakao.jpg, bump ?v= on og:image in index.html / imageUrl in
+js/share.js: KakaoTalk caches images.
 """
 import os, subprocess, tempfile
 import numpy as np
@@ -22,16 +25,25 @@ CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 URL = 'http://127.0.0.1:5173/dev/og.html'
 
 
-def share_card():
+def capture(page, width, height, out, quality):
+    """Render a dev/ page in headless Chrome at 2x and save it scaled down."""
     with tempfile.TemporaryDirectory() as tmp:
         shot = os.path.join(tmp, 'shot.png')
         subprocess.run([CHROME, '--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-                        '--hide-scrollbars', '--window-size=1200,600', '--force-device-scale-factor=2',
+                        '--hide-scrollbars', f'--window-size={width},{height}', '--force-device-scale-factor=2',
                         '--virtual-time-budget=20000', '--user-data-dir=' + os.path.join(tmp, 'profile'),
-                        '--screenshot=' + shot, URL], check=True, timeout=120, capture_output=True)
+                        '--screenshot=' + shot, URL.rsplit('/', 1)[0] + '/' + page],
+                       check=True, timeout=120, capture_output=True)
         im = Image.open(shot).convert('RGB')
-    im = im.resize((1200, 600), Image.LANCZOS)
-    im.save('assets/img/og.jpg', quality=88, optimize=True, progressive=True)
+    im.resize((width, height), Image.LANCZOS).save(out, quality=quality, optimize=True, progressive=True)
+
+
+def share_card():
+    capture('og.html', 1200, 600, 'assets/img/og.jpg', 88)
+
+
+def kakao_card():
+    capture('kakao.html', 900, 1200, 'assets/img/kakao.jpg', 86)
 
 
 CLOTH = (14, 21, 149)        # mean of the cover's ultramarine cloth
@@ -82,5 +94,6 @@ def icons():
 
 if __name__ == '__main__':
     share_card()
+    kakao_card()
     icons()
     print('ok')

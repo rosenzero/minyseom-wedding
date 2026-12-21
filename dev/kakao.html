@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>For You · 카카오톡 공유 카드</title>
+<!-- The KakaoTalk share card (assets/img/kakao.jpg, 900x1200 = 3:4, the tallest
+     ratio KakaoTalk shows uncropped): the closed For You parcel, like dev/og.html. -->
+<style>
+@font-face{font-family:ParcelScript;src:url(assets/vendor/pinyon.woff2) format("woff2")}
+body{margin:0;overflow:hidden;background:#59331e}
+#card{width:900px;height:1200px;overflow:hidden}
+canvas{display:block;width:900px;height:1200px}
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script src="js/util.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="js/parcel.js"></script>
+<script>
+(async()=>{
+  const source=document.createElement('div');
+  const scene=await makeParcel(source);
+  scene.resize(900,1200);
+  scene.draw(.9,2,{lx:-.22,ly:.13,clock:1});
+  const src=source.firstChild, frame=document.createElement('canvas');
+  frame.width=1800; frame.height=2400;
+  frame.getContext('2d').drawImage(src,0,0,src.width,src.height,0,0,1800,2400);
+  document.querySelector('#card').append(frame);
+  document.documentElement.dataset.ready='true';
+})();
+</script>
+</body>
+</html>
