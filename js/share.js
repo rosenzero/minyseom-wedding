@@ -13,7 +13,7 @@
   const card = {
     // KakaoTalk shows title + description in at most 4 lines.
     title: '민영 ♥ 예섬 결혼합니다.',
-    description: '소중한 발걸음으로 축복해 주세요.\n2027년 6월 19일 토요일 낮 12시\n서울가든호텔',
+    description: '두 사람의 새로운 시작에 소중한 발걸음으로 축복해 주세요.',
     // 3:4 is the tallest card KakaoTalk shows uncropped (tools/og.py makes it).
     image: 'assets/img/kakao.jpg?v=1',
     buttons: [['청첩장 보기', page], ['오시는 길', map]]
