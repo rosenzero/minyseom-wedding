@@ -1,17 +1,34 @@
 <!doctype html>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
-<title>share card capture</title>
-<!-- Renders the finished cover at 1200x600 for assets/img/og.jpg (run tools/og.py). -->
-<style>html,body{margin:0;overflow:hidden;background:#000}iframe{display:block;border:0;width:1200px;height:600px}</style>
-<iframe id="f" src="../index.html"></iframe>
+<base href="../">
+<title>For You · 공유 이미지</title>
+<style>
+@font-face{font-family:ParcelScript;src:url(assets/vendor/pinyon.woff2) format("woff2")}
+body{margin:0;overflow:hidden;background:#59331e}
+#card{width:1200px;height:600px;overflow:hidden}
+canvas{display:block;width:1200px;height:600px}
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script src="js/util.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="js/parcel.js"></script>
 <script>
-f.onload = () => setTimeout(() => {
-  const w = f.contentWindow, d = f.contentDocument, intro = d.querySelector('.intro');
-  // No scroll arrow on a picture.
-  d.head.insertAdjacentHTML('beforeend', '<style>.next{visibility:hidden!important}</style>');
-  // The cover is complete at 92% of the intro; stop short of the letter's edge.
-  w.scrollTo({ top: Math.round((intro.offsetHeight - w.innerHeight) * .96), behavior: 'instant' });
-  // A resize re-lays out and snaps the eased playhead straight to the scroll position.
-  setTimeout(() => w.dispatchEvent(new Event('resize')), 400);
-}, 2500);
+(async()=>{
+  const card=document.querySelector('#card');
+  const source=document.createElement('div');const scene=await makeParcel(source);
+  scene.resize(1200,900);
+  scene.draw(.9,2,{lx:-.22,ly:.13,clock:1});
+  const frame=document.createElement('canvas');
+  frame.width=2400; frame.height=1200;
+  const src=source.firstChild, scale=src.height/900;
+  frame.getContext('2d').drawImage(src,0,168*scale,src.width,600*scale,0,0,2400,1200);
+  card.append(frame);
+  document.documentElement.dataset.ready='true';
+})();
 </script>
+</body>
+</html>
